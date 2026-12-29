@@ -166,6 +166,34 @@ dl{margin-top:30px}dl div{display:grid;grid-template-columns:minmax(0,.8fr) minm
 .pn{display:flex;justify-content:space-between;gap:28px;margin-top:clamp(48px,6vw,90px);border-top:1px solid var(--h);padding-top:22px}
 .pn a:last-child{text-align:right}.pn span{display:block;color:var(--g)}.pn b{font-size:clamp(20px,2vw,30px);line-height:1.15}.pn a:hover b{color:var(--b)}
 
+/* пресса */
+.art h1{font-size:clamp(34px,5vw,80px);max-width:17em;line-height:1.04}
+.art aside{gap:30px}.art aside p b{display:block;font-size:24px;line-height:1.15;margin-bottom:6px}.art aside p{color:var(--g)}.art aside p b{color:#000}
+.pcs{display:flex;flex-wrap:wrap;gap:14px;align-items:end}
+.tx{max-width:35em;font-size:clamp(19px,1.45vw,22px);line-height:1.55}
+.tx p{margin-bottom:1.05em;text-wrap:pretty}
+.tx .q{font-weight:700;margin:1.7em 0 .5em;line-height:1.4}.tx .q+p{margin-top:0}
+.tx .ld{font-size:1.16em;line-height:1.45;margin-bottom:1.5em}
+.tx h2{font-size:1.6em;margin:1.7em 0 .6em}.tx h2:first-child{margin-top:0}
+.tx blockquote{margin:0 0 1.2em;padding-left:clamp(20px,3vw,48px);color:var(--g)}.tx .vs{color:#000}
+.tx .sig{margin-top:2.2em;color:var(--g);font-size:17px;line-height:1.45}
+
+/* фотографии стоят на линии */
+.foto h2{font-size:clamp(34px,4vw,60px);margin:clamp(52px,6.4vw,104px) 0 22px}
+.row{--s:clamp(8px,1vw,18px);display:flex;gap:var(--s)}.row+.row{margin-top:clamp(28px,3.4vw,52px)}
+.row figure{flex:var(--a) 1 0}
+.row button{display:block;width:100%;overflow:hidden}.row img{width:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}.row button:hover img{transform:scale(1.02)}
+.row figcaption{position:relative;padding:calc(var(--line) + 14px) 12px 0 0;font-size:17px;line-height:1.35;color:var(--g);text-wrap:pretty}
+.row figcaption::before{content:"";position:absolute;top:0;right:0;left:calc(-1*var(--s));height:var(--line);background:#000}
+.row figure:first-child figcaption::before{left:-100vw}
+@supports(width:1cqw){.row{container-type:inline-size}.row figcaption::before{display:none}.row figure:first-child figcaption::before{display:block;right:auto;width:calc(100vw + 100cqw)}}
+.ask{margin-top:clamp(64px,8vw,120px);max-width:38em}.ask h2{margin:0 0 16px}.ask p{font-size:20px}.ask a{color:var(--b);font-weight:600}
+#lb{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#000;color:#fff}
+#lb[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}#lb::backdrop{background:#000}
+#lb img{width:100%;height:100%;object-fit:contain;padding:20px 20px 0}
+#lb div{display:flex;align-items:center;gap:6px;padding:12px var(--m) 14px}#lb p{flex:1;font-size:18px;line-height:1.3}
+#lb button{width:48px;height:48px;display:grid;place-items:center;font-size:22px}#lb button:hover{color:#8fc8f2}#lb [data-lb="0"]{font-size:18px}
+
 #player{position:fixed;inset:auto 0 0;z-index:9;background:#fff;display:flex;align-items:center;gap:6px;padding:14px var(--m) 12px;box-shadow:0 -1px 0 var(--h)}
 #player[hidden]{display:none}
 #bar{position:absolute;inset:-8px 0 auto;height:16px;cursor:pointer}
@@ -197,6 +225,10 @@ nav#nav{display:none}
 .his li{grid-template-columns:minmax(0,1fr);gap:4px;padding-bottom:22px}.his b{font-size:30px}
 .pr a{grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}.pr b{grid-column:1/-1}
 .ah .w{flex-direction:column;align-items:stretch;gap:20px;padding-top:12px}.ah .cv{width:100%}.at h1{font-size:18vw}.a-my-vernemsya h1{font-size:15.200vw}
+#lb img{padding:0}
+.r3,.r6,.r4{flex-wrap:wrap}.r3 figure:first-child{flex:1 0 100%}.r3 figure:first-child~figure{flex:var(--a) 1 0}.r6 figure{flex:0 0 calc(33.333% - var(--s)*2/3)}.r4 figure{flex:0 0 calc(50% - var(--s)/2)}.r4 button{aspect-ratio:3/4}.r4 img{height:100%;object-fit:cover}.r3,.r4,.r6{row-gap:26px}
+.row figcaption{font-size:16px;padding-right:6px}.r6 figure:nth-child(3n+1) figcaption::before,.r4 figure:nth-child(odd) figcaption::before,.r3 figure:nth-child(2) figcaption::before{left:-100vw}
+@supports(width:1cqw){.r6 figure:nth-child(3n+1) figcaption::before,.r4 figure:nth-child(odd) figcaption::before,.r3 figure:nth-child(2) figcaption::before{display:block;right:auto;width:calc(100vw + 100cqw)}}
 .tl li{gap:8px}small{display:block;margin:0}
 .oth img{width:104px}
 .tr svg{opacity:0}
